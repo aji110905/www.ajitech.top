@@ -1,5 +1,4 @@
 {
-  "brand": "阿寂",
   "title": "阿寂 - 一个热爱代码的开发者",
   "description": "一个热爱代码的开发者",
   "nav": {
@@ -37,9 +36,6 @@
       },
       {
         "name": "Maven仓库"
-      },
-      {
-        "name": "QQ交流群"
       },
       {
         "name": "Bilibili"

@@ -1,5 +1,4 @@
 {
-  "brand": "aji",
   "title": "aji - A developer who loves code",
   "description": "A developer who loves code",
   "nav": {
@@ -37,9 +36,6 @@
       },
       {
         "name": "Maven Repository"
-      },
-      {
-        "name": "QQ Group"
       },
       {
         "name": "Bilibili"
