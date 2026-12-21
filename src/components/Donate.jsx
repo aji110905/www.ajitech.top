@@ -260,7 +260,7 @@ const Donate = () => {
             aria-modal="true"
             aria-label={activeChannelData.name}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-xs bg-dark-card border border-accent/30 p-6 donate-modal-panel"
+            className="relative w-full max-w-xl bg-dark-card border border-accent/30 p-6 donate-modal-panel"
           >
             <button
               type="button"
