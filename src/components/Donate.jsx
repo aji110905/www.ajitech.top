@@ -135,62 +135,63 @@ const Donate = () => {
   }, [activeChannel]);
 
   return (
-    <section id="donate" className="relative py-24 overflow-hidden">
+    <section id="donate" className="relative py-16 sm:py-20 md:py-24 overflow-hidden">
       {/* 背景渐变层：与上方深色模块衔接，向页脚深色过渡 */}
       <div className="absolute inset-0 bg-gradient-to-b from-dark-surface via-dark-surface to-dark-bg" />
 
-      <div ref={sectionRef} className="max-w-container mx-auto px-8 relative z-10">
+      <div ref={sectionRef} className="max-w-container mx-auto px-5 md:px-8 relative z-10">
         {/* 标题区域 */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10 sm:mb-12 md:mb-14">
           <span
             data-title-animate
-            className="inline-block px-4 py-2 border border-accent/50 text-accent text-sm uppercase tracking-[0.3em] mb-6"
+            className="inline-block px-4 py-2 border border-accent/50 text-accent text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 sm:mb-6"
           >
             {messages.donate.badge}
           </span>
           <h2
             data-title-animate
-            className="text-4xl md:text-5xl font-bold text-text-primary mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary mb-4 sm:mb-6"
           >
             {messages.donate.title}
           </h2>
           <p
             data-title-animate
-            className="text-lg md:text-xl text-text-secondary max-w-xl mx-auto"
+            className="text-base md:text-lg md:text-xl text-text-secondary max-w-xl mx-auto"
           >
             {messages.donate.description}
           </p>
         </div>
 
         {/* 收款渠道卡片 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
           {channels.map((channel) => (
             <button
               key={channel.id}
               type="button"
               onClick={() => setActiveChannel(channel.id)}
               aria-label={`${channel.name} - ${messages.donate.clickHint}`}
-              className="donate-card group relative bg-dark-card border border-dark-card hover:border-accent/60 transition-all duration-500 p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent block"
+              className="donate-card group relative bg-dark-card border border-dark-card hover:border-accent/60 transition-all duration-500 p-4 sm:p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent block"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex-shrink-0 w-11 h-11">
+                {/* 小屏：图标居中；大屏：图标 + 名称左对齐 */}
+                <div className="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                  <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3 sm:min-w-0">
+                    <div className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11">
                       {channel.icon}
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-xl font-bold text-text-primary group-hover:text-accent transition-colors duration-300">
+                    <div className="sm:min-w-0 text-center sm:text-left">
+                      <h3 className="text-base sm:text-xl font-bold text-text-primary group-hover:text-accent transition-colors duration-300">
                         {channel.name}
                       </h3>
-                      <p className="text-sm text-text-secondary">
+                      <p className="hidden sm:block text-sm text-text-secondary">
                         {messages.donate.scanHint}
                       </p>
                     </div>
                   </div>
                   <svg
-                    className="flex-shrink-0 w-5 h-5 text-text-secondary/50 group-hover:text-accent transition-colors duration-300"
+                    className="hidden sm:block flex-shrink-0 w-5 h-5 text-text-secondary/50 group-hover:text-accent transition-colors duration-300"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -204,7 +205,8 @@ const Donate = () => {
                   </svg>
                 </div>
 
-                <div className="mt-5 bg-white p-3 overflow-hidden">
+                {/* 小屏隐藏内联二维码，点击卡片在弹窗中查看大图 */}
+                <div className="hidden sm:block mt-5 bg-white p-3 overflow-hidden">
                   <img
                     src={channel.qr}
                     alt={`${channel.name} QR Code`}
@@ -212,7 +214,7 @@ const Donate = () => {
                   />
                 </div>
 
-                <p className="mt-3 text-center text-xs text-text-secondary group-hover:text-accent transition-colors duration-300 tracking-wider">
+                <p className="mt-3 sm:mt-3 text-center text-xs text-text-secondary group-hover:text-accent transition-colors duration-300 tracking-wider">
                   {messages.donate.clickHint}
                 </p>
               </div>
@@ -223,7 +225,7 @@ const Donate = () => {
         </div>
 
         {/* 免责声明 */}
-        <div className="donate-notice mt-12 max-w-2xl mx-auto flex gap-3 p-5 border border-amber-400/30 bg-amber-400/5">
+        <div className="donate-notice mt-8 sm:mt-10 md:mt-12 max-w-2xl mx-auto flex gap-3 p-4 sm:p-5 border border-amber-400/30 bg-amber-400/5">
           <svg
             className="flex-shrink-0 w-5 h-5 mt-0.5 text-amber-300/90"
             fill="none"
@@ -260,7 +262,7 @@ const Donate = () => {
             aria-modal="true"
             aria-label={activeChannelData.name}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-xl bg-dark-card border border-accent/30 p-6 donate-modal-panel"
+            className="relative w-full max-w-xl bg-dark-card border border-accent/30 p-4 sm:p-6 donate-modal-panel"
           >
             <button
               type="button"

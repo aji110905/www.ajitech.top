@@ -97,7 +97,10 @@ const Hero = () => {
   } = useHeroAnimation();
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden">
+    <section
+      id="home"
+      className="relative w-full overflow-hidden h-[100svh] min-h-[480px] md:h-screen md:min-h-0"
+    >
       {/* 背景效果 */}
       <div className="absolute inset-0 bg-dark-bg">
         <SideRays
@@ -118,27 +121,27 @@ const Hero = () => {
 
       {/* 内容层 */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center">
-        <div className="max-w-container mx-auto px-8">
+        <div className="max-w-container mx-auto px-5 md:px-8">
           <div className="text-center">
             {/* Welcome 文字 */}
             <p
               ref={welcomeRef}
-              className="text-text-secondary text-lg uppercase tracking-[0.4em] mb-6"
+              className="text-text-secondary text-xs sm:text-base md:text-lg uppercase tracking-[0.25em] sm:tracking-[0.35em] md:tracking-[0.4em] mb-4 sm:mb-6"
             >
               {messages.hero.welcome}
             </p>
 
             {/* 标题与副标题 */}
-            <div className="flex items-baseline justify-center flex-wrap gap-4">
+            <div className="flex items-baseline justify-center flex-wrap gap-x-3 gap-y-1 sm:gap-4">
               <h1
                 ref={titleRef}
-                className="text-7xl md:text-8xl lg:text-9xl font-black text-text-primary tracking-tight"
+                className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-text-primary tracking-tight"
               >
                 {messages.hero.title}
               </h1>
               <span
                 ref={subtitleRef}
-                className="text-text-secondary text-xl md:text-2xl"
+                className="text-text-secondary text-base sm:text-xl md:text-2xl"
               >
                 {messages.hero.subtitle}
               </span>
@@ -147,7 +150,7 @@ const Hero = () => {
             {/* 描述文字 */}
             <p
               ref={descriptionRef}
-              className="text-text-secondary text-2xl md:text-3xl mt-8"
+              className="text-text-secondary text-base sm:text-xl md:text-3xl mt-6 sm:mt-8"
             >
               {messages.hero.description}
             </p>
@@ -155,7 +158,7 @@ const Hero = () => {
         </div>
 
         {/* 向下箭头 */}
-        <div ref={arrowRef} className="absolute bottom-8 left-1/2 -translate-x-1/2">
+        <div ref={arrowRef} className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2">
           <svg className="w-8 h-8 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
