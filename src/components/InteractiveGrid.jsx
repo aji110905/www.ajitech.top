@@ -14,12 +14,16 @@ const InteractiveGrid = () => {
     const gridSize = 60
     
     const resize = () => {
+      // 以容器尺寸为准，移动端 100svh 与 window.innerHeight 可能不一致
+      const host = canvas.parentElement
+      const width = host?.clientWidth || window.innerWidth
+      const height = host?.clientHeight || window.innerHeight
       const dpr = Math.min(window.devicePixelRatio, 2) * resolutionScale
-      canvas.width = window.innerWidth * dpr
-      canvas.height = window.innerHeight * dpr
-      canvas.style.width = `${window.innerWidth}px`
-      canvas.style.height = `${window.innerHeight}px`
-      ctx.scale(dpr, dpr)
+      canvas.width = width * dpr
+      canvas.height = height * dpr
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       
       createGridPattern()
       draw()
@@ -39,8 +43,9 @@ const InteractiveGrid = () => {
     }
     
     const draw = () => {
-      const width = window.innerWidth
-      const height = window.innerHeight
+      const host = canvas.parentElement
+      const width = host?.clientWidth || window.innerWidth
+      const height = host?.clientHeight || window.innerHeight
       
       ctx.clearRect(0, 0, width, height)
       

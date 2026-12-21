@@ -104,28 +104,31 @@ const Links = () => {
   const linkIconIds = ['x', 'warehouse', 'bilibili', 'github', 'key', 'modrinth'];
 
   return (
-    <section id="links" className="pt-24 pb-32 relative overflow-hidden featured-content-section">
+    <section
+      id="links"
+      className="pt-16 sm:pt-20 md:pt-24 pb-20 sm:pb-24 md:pb-32 relative overflow-hidden featured-content-section"
+    >
       {/* 背景渐变层 */}
       <div className="absolute inset-0 bg-gradient-to-br from-dark-surface via-dark-surface to-dark-surface" />
 
-      <div className="max-w-container mx-auto px-8 relative z-10">
+      <div className="max-w-container mx-auto px-5 md:px-8 relative z-10">
         {/* 链接标题区域 */}
-        <div ref={linksTitleRef} className="text-center mb-16">
+        <div ref={linksTitleRef} className="text-center mb-10 sm:mb-12 md:mb-16">
           <span
             data-title-animate
-            className="inline-block px-4 py-2 border border-accent/50 text-accent text-sm uppercase tracking-[0.3em] mb-6"
+            className="inline-block px-4 py-2 border border-accent/50 text-accent text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 sm:mb-6"
           >
             Links
           </span>
           <h3
             data-title-animate
-            className="text-4xl font-bold text-text-primary mb-6"
+            className="text-3xl sm:text-4xl font-bold text-text-primary mb-4 sm:mb-6"
           >
             {messages.links.title}
           </h3>
           <p
             data-title-animate
-            className="text-xl text-text-secondary max-w-xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-text-secondary max-w-xl mx-auto"
           >
             {messages.links.description}
           </p>
@@ -133,7 +136,7 @@ const Links = () => {
 
         {/* 链接卡片区域 */}
         <div ref={linksRef}>
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8">
             {links.map((link, index) => {
               const iconId = linkIconIds[index];
 
@@ -142,9 +145,9 @@ const Links = () => {
                   <a
                     key={index}
                     href={linkUrls[link.name]}
-                    className="link-card group flex flex-col items-center justify-center gap-4 p-6 bg-dark-card border border-dark-card hover:border-accent/50 transition-all duration-500 w-50 h-50 overflow-hidden flex-shrink-0"
+                    className="link-card group flex flex-col items-center justify-center gap-2 sm:gap-3 md:gap-4 p-4 sm:p-5 md:p-6 bg-dark-card border border-dark-card hover:border-accent/50 transition-all duration-500 w-32 h-32 sm:w-40 sm:h-40 md:w-50 md:h-50 overflow-hidden flex-shrink-0"
                   >
-                    <div className="w-16 h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 modrinth-icon">
+                    <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 modrinth-icon">
                       <svg viewBox="0 0 100 100" fillRule="evenodd" clipRule="evenodd" strokeLinejoin="round" strokeMiterlimit={1.5} preserveAspectRatio="xMidYMid meet">
                         <defs>
                           <clipPath id={`modrinth-clip-a-${index}`}>
@@ -175,7 +178,7 @@ const Links = () => {
                         <path fill="white" d="M37.243 52.746 35 45l8-9 11-3 4 4-6 6-4 1-3 4 1.12 4.24 3.112 3.09 4.964-.598 2.866-2.964 8.196-2.196 1.464 5.464-8.098 8.026L46.83 65.49l-5.587-5.815-4-6.929Z"/>
                       </svg>
                     </div>
-                    <span className="text-lg font-medium text-text-primary group-hover:text-accent transition-colors duration-300 whitespace-nowrap">
+                    <span className="text-xs sm:text-base md:text-lg font-medium text-text-primary group-hover:text-accent transition-colors duration-300 text-center leading-tight break-words whitespace-normal sm:whitespace-nowrap">
                       {link.name}
                     </span>
                   </a>
@@ -186,14 +189,14 @@ const Links = () => {
                 <a
                   key={index}
                   href={linkUrls[link.name]}
-                  className="link-card group flex flex-col items-center justify-center gap-4 p-6 bg-dark-card border border-dark-card hover:border-accent/50 transition-all duration-500 w-50 h-50 overflow-hidden flex-shrink-0"
+                  className="link-card group flex flex-col items-center justify-center gap-2 sm:gap-3 md:gap-4 p-4 sm:p-5 md:p-6 bg-dark-card border border-dark-card hover:border-accent/50 transition-all duration-500 w-32 h-32 sm:w-40 sm:h-40 md:w-50 md:h-50 overflow-hidden flex-shrink-0"
                 >
-                  <div className="w-16 h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <svg className="w-full h-full text-white group-hover:text-accent transition-colors duration-300" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet">
                       <path fill="currentColor" d={getIconPath(iconId)} />
                     </svg>
                   </div>
-                  <span className="text-lg font-medium text-text-primary group-hover:text-accent transition-colors duration-300 whitespace-nowrap">
+                  <span className="text-xs sm:text-base md:text-lg font-medium text-text-primary group-hover:text-accent transition-colors duration-300 text-center leading-tight break-words whitespace-normal sm:whitespace-nowrap">
                     {link.name}
                   </span>
                 </a>
